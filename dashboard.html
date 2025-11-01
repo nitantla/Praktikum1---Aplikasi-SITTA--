@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SITTA Praktik - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <img src="assets/utlogo.png" alt="Logo Universitas Terbuka" class="logo">
+            <div class="header-text">
+                <h1>SITTA UT</h1>
+                <p>Sistem Informasi Transaksi dan Tracking Bahan Ajar</p>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Logout</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="stok.html">Informasi Bahan Ajar</a></li>
+            <li><a href="tracking.html">Tracking Pengiriman</a></li>
+            <li>
+                <a href="#" onclick="toggleDropdown()">Laporan</a>
+                <ul id="laporanDropdown" style="display: none; position: absolute; background-color: #1e3a5f; padding: 10px; border-radius: 4px;">
+                    <li><a href="#" onclick="showLaporan('progress')">Monitoring Progress DO Bahan Ajar</a></li>
+                    <li><a href="#" onclick="showLaporan('rekap')">Rekap Bahan Ajar</a></li>
+                </ul>
+            </li>
+            <li><a href="#" onclick="showHistori()">Histori Transaksi Bahan Ajar</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="container">
+            <div class="greeting">
+                <h2 id="greeting">Selamat Malam!</h2>
+                <p>Selamat datang di sistem Aplikasi SITTA. Silakan pilih menu di bawah untuk mengakses fitur yang tersedia.</p>
+            </div>
+
+            <div class="menu-grid">
+                <a href="stok.html" class="menu-item" aria-label="Informasi Bahan Ajar">
+                     <div class="menu-item-inner">
+                        <h3>Informasi Bahan Ajar</h3>
+                        <p class="menu-sub">Lihat stok dan detail bahan ajar</p>
+                    </div>
+                </a>
+
+                <a href="tracking.html" class="menu-item" aria-label="Tracking Pengiriman">
+                    <div class="menu-item-inner">
+                        <h3>Tracking Pengiriman</h3>
+                        <p class="menu-sub">Cek status pengiriman mahasiswa</p>
+                    </div>
+                </a>
+
+                <a href="#" class="menu-item" onclick="showLaporan('progress'); return false;" aria-label="Monitoring Progress">
+                    <div class="menu-item-inner">
+                        <h3>Monitoring Progress</h3>
+                        <p class="menu-sub">Lihat progress DO bahan ajar</p>
+                    </div>
+                </a>
+
+                <a href="#" class="menu-item" onclick="showLaporan('rekap'); return false;" aria-label="Rekap Bahan Ajar">
+                    <div class="menu-item-inner">
+                        <h3>Rekap Bahan Ajar</h3>
+                        <p class="menu-sub">Ringkasan rekap bahan ajar</p>
+                    </div>
+                </a>
+
+                <a href="#" class="menu-item" onclick="showHistori(); return false;" aria-label="Histori Transaksi">
+                    <div class="menu-item-inner">
+                        <h3>Histori Transaksi</h3>
+                        <p class="menu-sub">Riwayat pengiriman dan transaksi</p>
+                    </div>
+                </a>
+            </div>
+
+            <div id="laporanContent" class="card" style="display: none;">
+                <h3 id="laporanTitle"></h3>
+                <div id="laporanData"></div>
+            </div>
+
+            <div id="historiContent" class="card" style="display: none;">
+                <h3>Histori Transaksi Bahan Ajar</h3>
+                <div id="historiData">
+                    <p>Data histori transaksi akan ditampilkan di sini...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Created by Anita Natalia 049966522</p>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

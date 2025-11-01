@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SITTA Praktik - Informasi Stok Bahan Ajar</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <img src="assets/utlogo.png" alt="Logo Universitas Terbuka" class="logo">
+            <div class="header-text">
+                <h1>SITTA Praktik</h1>
+                <p>Sistem Informasi Tracking dan Transaksi Bahan Ajar</p>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Logout</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="stok.html">Informasi Bahan Ajar</a></li>
+            <li><a href="tracking.html">Tracking Pengiriman</a></li>
+            <li><a href="#" onclick="showLaporan('progress')">Laporan</a></li>
+            <li><a href="#" onclick="showHistori()">Histori Transaksi</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="container">
+            <div class="card">
+                <h2>Informasi Stok Bahan Ajar</h2>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <div>
+                        <label for="filterStok">Filter Stok:</label>
+                        <select id="filterStok" onchange="filterStok()">
+                            <option value="semua">Semua</option>
+                            <option value="tinggi">Stok Tinggi (>300)</option>
+                            <option value="sedang">Stok Sedang (100-300)</option>
+                            <option value="rendah">Stok Rendah (<100)</option>
+                        </select>
+                    </div>
+                    <button onclick="toggleAddForm()" class="btn btn-success">Tambah Barang</button>
+                </div>
+
+                <div id="addForm" class="add-form" style="display: none;">
+                    <h3>Tambah Barang Baru</h3>
+                    <form id="addItemForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="newKodeLokasi">Kode Lokasi:</label>
+                                <input type="text" id="newKodeLokasi" name="newKodeLokasi" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="newKodeBarang">Kode Barang:</label>
+                                <input type="text" id="newKodeBarang" name="newKodeBarang" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="newNamaBarang">Nama Barang:</label>
+                            <input type="text" id="newNamaBarang" name="newNamaBarang" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="newJenisBarang">Jenis Barang:</label>
+                                <select id="newJenisBarang" name="newJenisBarang" required>
+                                    <option value="BMP">BMP</option>
+                                    <option value="BUKU">BUKU</option>
+                                    <option value="MODUL">MODUL</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="newEdisi">Edisi:</label>
+                                <input type="text" id="newEdisi" name="newEdisi" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="newStok">Stok:</label>
+                                <input type="number" id="newStok" name="newStok" min="0" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="newSampul">Sampul Buku (URL):</label>
+                            <input type="text" id="newSampul" name="newSampul" placeholder="assets/nama-gambar.jpeg">
+                        </div>
+                        <button type="submit" class="btn">Tambah Barang</button>
+                        <button type="button" onclick="toggleAddForm()" class="btn btn-secondary">Batal</button>
+                    </form>
+                </div>
+
+                <table id="stokTable">
+                    <thead>
+                        <tr>
+                            <th>Sampul</th>
+                            <th>Nama Barang</th>
+                            <th>Lokasi</th>
+                            <th>Jenis</th>
+                            <th>Edisi</th>
+                            <th>Stok</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stokTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Created by Anita Natalia 049966522</p>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
